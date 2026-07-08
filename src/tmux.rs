@@ -151,11 +151,20 @@ pub fn kill_child_in_wrapper(status_file: &str) -> Result<()> {
     Ok(())
 }
 
-/// Get the current tmux session and window/pane we're running in.
+/// Get the tmux session and window/pane we were launched in.
+///
+/// Targets `$TMUX_PANE` explicitly rather than leaving `-t` unset: an untargeted
+/// `display-message` resolves to whichever pane is currently active on the
+/// client, which can change (e.g. if the user switches panes) between process
+/// startup and this call, causing tmprocs to split the wrong pane.
 pub fn current_pane() -> Result<(String, String, String)> {
+    let tmux_pane =
+        std::env::var("TMUX_PANE").map_err(|_| anyhow::anyhow!("not running inside tmux"))?;
     let out = Command::new("tmux")
         .args([
             "display-message",
+            "-t",
+            &tmux_pane,
             "-p",
             "#S\t#W\t#D", // session, window name, pane id
         ])
