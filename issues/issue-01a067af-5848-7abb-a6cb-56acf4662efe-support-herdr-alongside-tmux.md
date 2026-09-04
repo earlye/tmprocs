@@ -323,12 +323,6 @@ the plugin system (manifest with `panes[]`/`actions[]`/`events[]`/
 - `issue-019f3850-3b23-7e21-aa37-44706b18d347-nested-session-multiplexer-fork.md`
   — prior exploration of replacing the tmux substrate outright.
 
-## Notes
-
-- `mkid` is not installed on this machine (`command not found`), so the
-  ids in this issue and the two hand-offs were generated as RFC 9562
-  UUIDv7 by script instead.
-
 ## Grill Log
 
 ### 2026-09-03
